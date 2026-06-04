@@ -1,0 +1,16 @@
+CREATE TABLE department (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE employee (
+    id BIGSERIAL PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    role VARCHAR(50) NOT NULL,
+    department_id BIGINT REFERENCES department(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
